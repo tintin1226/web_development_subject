@@ -79,6 +79,39 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .header-layout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    #qr {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    #qr img {
+      width: 150px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    #qr a {
+      margin-top: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    #qr a:hover,
+    #qr a:focus-visible {
+      color: var(--pink);
+    }
+
     .page-heading {
       font-size: clamp(2rem, 4vw, 2.75rem);
       font-weight: 700;
@@ -258,7 +291,11 @@
     @media (max-width: 768px) {
       .portfolio-container { padding: 0 1.25rem; }
       .page-header { padding: 3rem 0 2rem; }
+      .header-layout {
+        align-items: flex-start;
+      }
       .projects-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      #qr img { width: 110px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -276,8 +313,9 @@
 
 <body>
   <header class="page-header">
-    <div class="portfolio-container">
+    <div class="portfolio-container header-layout">
       <h1 class="page-heading">Web Development Activity Projects</h1>
+      <div id="qr"></div>
     </div>
   </header>
 
@@ -337,6 +375,10 @@
   </main>
 
   <script>
+    document.getElementById('qr').innerHTML =
+      '<img src="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&data=https://tintin1226.github.io/&margin=25&color=ff2e92&bgcolor=0b0712" alt="QR code">' +
+      '<h6 style="color: #ff2e92">Back to Portfolio</h6>';
+
     (function () {
       var DESIGN_WIDTH = 1280;
       var previews = document.querySelectorAll('.project-preview');
@@ -356,6 +398,8 @@
       });
       window.addEventListener('resize', function () { previews.forEach(fit); });
     })();
+
+      
   </script>
 </body>
   </html>
